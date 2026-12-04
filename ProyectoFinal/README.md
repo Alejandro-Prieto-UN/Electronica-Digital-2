@@ -52,7 +52,8 @@ De este modo, el sistema retorna al estado inicial (**slot vacío**) para que ot
 
 ### Máquina de Estados Algorítmica (ASM)
 
-<img width="1053" height="932" alt="image" src="https://github.com/user-attachments/assets/68922226-a3a5-4035-9313-63595cc7ee67" />
+<img width="788" height="949" alt="image" src="https://github.com/user-attachments/assets/3614fabe-d74e-4404-a85e-d20d1532f43d" />
+
 
 
 **Convenciones:**
@@ -64,7 +65,8 @@ De este modo, el sistema retorna al estado inicial (**slot vacío**) para que ot
 
 ### Máquina de Estados Finitos (FSM)
 
-![Diagrama FSM](ruta/a/tu_imagen_fsm.png)
+<img width="1053" height="932" alt="image" src="https://github.com/user-attachments/assets/5e58342b-2247-4e52-a95a-52b321ca3393" />
+
 
 > **Aclaración:** En el diagrama de la FSM se observa la variable `slot_usuario = 00000`, la cual representa el valor predeterminado cuando el espacio se encuentra vacío y sin usuario asignado.
 
