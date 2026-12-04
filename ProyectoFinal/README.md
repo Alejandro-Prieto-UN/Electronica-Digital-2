@@ -2,7 +2,6 @@
 
 **Proyecto Final — Electrónica Digital 2**  
 **Autores:** Alejandro Brandon Prieto León, Jhohan Stiven Rodríguez Rodríguez  
-**Plataforma:** Digilent Zybo Z7 (Zynq-7000) | AMD Vivado & Vitis  
 
 ---
 ## Video explicación y funcionamiento del proyecto
