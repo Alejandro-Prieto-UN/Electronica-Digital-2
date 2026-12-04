@@ -35,7 +35,7 @@ Desarrollar un prototipo de biciparqueadero inteligente en una FPGA Zybo Z7 que 
 
 ### Objetivos Secundarios
 1. Conectar el lector AS608, el teclado matricial 4x4, el sensor piezoeléctrico, el actuador, el buzzer y un canal IoT con la Zybo Z7.
-2. Implementar en HDL una máquina de estados que gestione registro, autenticación, bloqueo, desbloqueo y error.
+2. Implementar una máquina de estados en el procesador ARM (Vitis) integrada con bloques IP en Vivado que gestione registro, autenticación, bloqueo, desbloqueo y error.
 3. Activar tonos variables y notificaciones móviles ante vibraciones, cortes o autenticaciones fallidas.
 
 > Para cumplir con la lógica diseñada —que abarca los procesos de detección, doble verificación y vigilancia activa—, utilizamos **5 periféricos** conectados a los puertos PMOD de la FPGA (3 de entrada y 2 de salida), comunicados con el procesador ARM a través de los bloques AXI configurados.
