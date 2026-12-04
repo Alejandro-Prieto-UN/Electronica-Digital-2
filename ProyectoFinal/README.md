@@ -1,13 +1,20 @@
 
-# 🚲 Biciparqueadero Inteligente en FPGA (Zybo Z7)
+#  Biciparqueadero Inteligente en FPGA (Zybo Z7)
 
 **Proyecto Final — Electrónica Digital 2**  
 **Autores:** Alejandro Brandon Prieto León, Jhohan Stiven Rodríguez Rodríguez  
 **Plataforma:** Digilent Zybo Z7 (Zynq-7000) | AMD Vivado & Vitis  
 
 ---
+## Video explicación y funcionamiento del proyecto
 
-## 📋 Descripción del Proyecto
+https://drive.google.com/file/d/12Jy2Lt9kK7hTrhSKqu7S8rIY2HRhntHk/view?usp=sharing
+
+## Video funcionamiento del proyecto
+
+https://drive.google.com/file/d/1BjIShUYZ_YWh0xGvsbJDtD5IFbIs8q6d/view?usp=sharing
+
+## Descripción del Proyecto
 
 Identificamos una problemática importante al momento de parquear bicicletas en la universidad: aunque existen espacios destinados para ello, estos se encuentran bastante deteriorados o no brindan una protección adecuada para estos medios de transporte. Al investigar con mayor profundidad en la localidad de Teusaquillo —donde se ubica la universidad—, confirmamos que el hurto de bicicletas es una problemática real, respaldada por las siguientes cifras:
 
@@ -16,12 +23,12 @@ Identificamos una problemática importante al momento de parquear bicicletas en 
 * La estimación real de hurtos en la localidad de Teusaquillo aumenta significativamente (hasta un **750% proyectado** en el análisis del sector) al tener en cuenta este subregistro.
 * En horas pico se evidencia una alta congestión de biciusuarios buscando lugares seguros donde dejar sus bicicletas.
 
-### 💡 Propuesta
+###  Propuesta
 Para dar solución a este problema, planteamos el desarrollo de un biciparqueadero inteligente enfocado en prevenir hurtos mediante un modelo de doble verificación (**huella dactilar y PIN de 4 dígitos**), brindando al biciusuario mayor seguridad y tranquilidad. Además, incorporamos un sensor piezoeléctrico para detectar la presencia de la bicicleta, un servomotor que actúa como candado para asegurarla y un buzzer que emite alertas sonoras según las acciones realizadas sobre el sistema.
 
 ---
 
-## 🎯 Objetivos
+##  Objetivos
 
 ### Objetivo General
 Desarrollar un prototipo de biciparqueadero inteligente en una FPGA Zybo Z7 que permita retirar la bicicleta únicamente tras validar huella dactilar y PIN, emitiendo alertas ante eventos sospechosos.
@@ -35,7 +42,7 @@ Desarrollar un prototipo de biciparqueadero inteligente en una FPGA Zybo Z7 que 
 
 ---
 
-## ⚙️ Lógica Diseñada para el Proyecto
+##  Lógica Diseñada para el Proyecto
 
 * **Inicio (`slot vacío`):** El candado (servomotor) permanece abierto para que la persona que desee guardar su bicicleta pueda introducirla, mientras que la alarma (buzzer) se mantiene apagada al no haber ningún vehículo en riesgo.
 
@@ -72,7 +79,7 @@ De este modo, el sistema retorna al estado inicial (**slot vacío**) para que ot
 
 ---
 
-## 🔌 Periféricos
+##  Periféricos
 
 ### Periféricos de Entrada
 * **Lector biométrico de huella AS608:** Módulo óptico que funciona como el primer filtro de seguridad del sistema, encargándose tanto de registrar las huellas de los usuarios como de validar su identidad al guardar o retirar la bicicleta. Para comunicarse con la FPGA Zybo Z7 emplea el protocolo serial UART configurado a **57600 baudios**. Sus pines principales son `TX` y `RX`, conectados al puerto **PMOD JE** hacia el controlador *AXI Uartlite*. Se alimenta directamente con los 3.3 V proporcionados por la FPGA.
@@ -85,7 +92,7 @@ De este modo, el sistema retorna al estado inicial (**slot vacío**) para que ot
 
 ---
 
-## 🏗️ Arquitectura
+##  Arquitectura
 
 Para el desarrollo del biciparqueadero aprovechamos la arquitectura híbrida de la tarjeta **Zybo Z7 (SoC Zynq-7000)**, la cual integra en un mismo chip un procesador **ARM Cortex-A9** (*Processing System* o PS) junto con una matriz lógica programable **FPGA Artix-7** (*Programmable Logic* o PL). Esta estructura nos permitió dividir el funcionamiento del sistema en dos niveles conectados mediante el bus estándar **AMBA AXI4-Lite**:
 
@@ -101,11 +108,9 @@ De esta manera, el procesador ARM actúa como el cerebro que toma las decisiones
 
 ---
 
-## 🛠️ Implementación
-
 ### Diagrama de Bloques
 
-![Diagrama de Bloques Vivado](ruta/a/tu_diagrama_bloques.png)
+<img width="1335" height="687" alt="image" src="https://github.com/user-attachments/assets/cad727b6-9773-4548-9c81-d520ef2b0cb0" />
 
 En este diseño se observa el bloque **AXI Uartlite**, controlador utilizado para la comunicación con el módulo AS608 y configurado a **57600 baudios** (tasa de operación del lector de huella). Asimismo, se encuentra el bloque **AXI GPIO**, donde se configuraron el buzzer, el teclado y el sensor piezoeléctrico: el canal `GPIO` (canal 1) se estableció con 8 bits (uno por cada línea del teclado matricial), mientras que `GPIO2` se configuró con 2 bits (uno como salida para controlar el buzzer y otro como entrada para leer la señal del piezoeléctrico).
 
@@ -152,7 +157,7 @@ Las siguientes tablas muestran la distribución física de los periféricos seg�
 
 ---
 
-## 📊 Resultados
+##  Resultados
 
 Se probaron diferentes escenarios reales que podrían presentarse en el biciparqueadero inteligente, los cuales pueden verificarse en el video de funcionamiento del prototipo. Los resultados obtenidos fueron los siguientes:
 
@@ -166,7 +171,7 @@ Se probaron diferentes escenarios reales que podrían presentarse en el biciparq
 
 ---
 
-## ⚠️ Limitaciones
+##  Limitaciones
 
 1. **Alimentación del servomotor:** El servomotor requiere obligatoriamente **5 V** y una corriente de entre **100 mA y 250 mA** para operar correctamente. Durante las pruebas utilizamos una fuente que entregaba 5 V pero sin la corriente suficiente, lo que impidió su movimiento; por ello, es indispensable garantizar una fuente que suministre tanto la tensión como la corriente adecuadas. En nuestro prototipo empleamos el pin `VIN` de una ESP32 conectada al computador, pero en una implementación real se debe buscar una fuente de alimentación independiente y dedicada.
 2. **Interfaz de visualización:** Para observar los mensajes del sistema y el PIN generado utilizamos la consola de Vitis. Sin embargo, para llevar el prototipo a un entorno real se requiere integrar una pantalla física (como un display LCD u OLED) o enviar las credenciales directamente al celular del usuario, lo cual podría implementarse mediante conectividad inalámbrica con una ESP32.
@@ -177,7 +182,7 @@ Se probaron diferentes escenarios reales que podrían presentarse en el biciparq
 
 ---
 
-## 📌 Conclusiones
+##  Conclusiones
 
 1. No se lograron cumplir la totalidad de los objetivos secundarios planteados inicialmente: el segundo objetivo no se ejecutó mediante programación directa en HDL, ya que todos los bloques necesarios para construir la arquitectura estaban disponibles como IP Cores en Vivado; asimismo, el tercer objetivo se cumplió parcialmente, pues aunque se implementaron los distintos tonos sonoros ante eventos de riesgo y error, no se integraron las notificaciones móviles hacia el usuario.
 2. Si bien el sensor piezoeléctrico resulta efectivo para detectar la presencia de la bicicleta y posibles forcejeos sobre su estructura, no permite detectar ataques directos contra la cerradura (servomotor), lo cual representa una vulnerabilidad importante en el diseño actual que debe cubrirse en futuras versiones.
