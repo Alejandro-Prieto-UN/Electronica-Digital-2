@@ -52,7 +52,8 @@ De este modo, el sistema retorna al estado inicial (**slot vacío**) para que ot
 
 ### Máquina de Estados Algorítmica (ASM)
 
-![Diagrama ASM](ruta/a/tu_imagen_asm.png)
+<img width="1053" height="932" alt="image" src="https://github.com/user-attachments/assets/68922226-a3a5-4035-9313-63595cc7ee67" />
+
 
 **Convenciones:**
 * `SV`: Servomotor.
