@@ -126,7 +126,7 @@ Una vez exportado el hardware desde Vivado mediante el archivo `ProyectoFinal.xs
 - **`Perifericos.c` / `Perifericos.h`:** Controla a bajo nivel los bloques AXI de la FPGA, gestionando el barrido matricial del teclado 4x4, la lectura digital del sensor piezoeléctrico, la generación de tonos variables en el buzzer y el ajuste del ciclo útil PWM en el *AXI Timer* para posicionar el servomotor en `0°` y `90°`.
 - **`main.c`:** Ejecuta el bucle principal con la lógica de la Máquina de Estados Finitos (`Slot vacío`, `Guardar`, `Vigilancia / Alertas` y `Sacar`), genera aleatoriamente el PIN de 4 dígitos y envía los mensajes de estado hacia la consola serial.
 
-### Explicación del código implementado en el proyecto
+#### Explicación del código implementado en el proyecto
 
 https://drive.google.com/file/d/1bK-j13xLK_L5ogij9vvFUB4MK4tiDL9X/view?usp=sharing
 
